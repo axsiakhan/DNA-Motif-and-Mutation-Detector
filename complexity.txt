@@ -1,0 +1,47 @@
+n = length of DNA sequence / prefix
+m = number of stored sequences
+k = number of results returned in prefix/mutation search
+t = total number of characters in all returned sequences (for recursive collection)
+
+
+| Function                   | Time Complexity | Space Complexity |
+| -------------------------- | --------------- | ---------------- |
+| create_trie                | O(1)            | O(1)             |
+| insert                     | O(n)            | O(n)             |
+| search                     | O(n)            | O(1)             |
+| delete                     | O(n)            | O(n)             |
+| prefix_search              | O(n+t)          | O(t)             |
+| collect_sequences          | O(t)            | O(t)             |
+| find_mutations             | O(n²)           | O(k)             |
+| brute_force_search         | O(m)            | O(1)             |
+| brute_force_prefix_search  | O(mn)           | O(k)             |
+| brute_force_find_mutations | O(mn)           | O(k)             |
+| is_valid_dna               | O(n)            | O(1)             |
+
+
+
+To explain delete Function
+
+ACGT
+ACGTA
+ACGTAC (input)
+ACTG
+
+(root)
+ └── A
+      ├── C
+      │    ├── G
+      │    │    └── T  (ACGT ✔ end)
+      │    │          └── A (ACGTA ✔ end)
+      │    │                └── C (ACGTAC ✔ end)
+      │    └── T
+      │         └── G (ACTG ✔ end)
+
+path = [
+ (root, 'A'),
+ (A, 'C'),
+ (C, 'G'),
+ (G, 'T'),
+ (T, 'A'),
+ (A, 'C')
+]
